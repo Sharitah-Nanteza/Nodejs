@@ -11,7 +11,8 @@ quantity: {
     type: Number
   },
   date: {
-    type: String
+    type: Date,
+    default: Date.now
   },
   unit: {
     type: String
@@ -23,6 +24,9 @@ quantity: {
     type: Number
   },
   tpcost: {
+    type: Number
+  },
+  total: {
     type: Number
   }
 })

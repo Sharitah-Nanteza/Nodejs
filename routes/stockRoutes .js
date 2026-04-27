@@ -15,23 +15,20 @@ router.get('/add_stock',(req,res)=>{
     res.render('stock_reg_form');
 });
 router.post('/add_stock', async (req,res)=>{
-    // console.log(req.body)
     try {
-        const {  productname,category,quantity,date,unit, suppliername,unitcost, tpcost} =req.body;
-    // });
-    
-    const newStock = new Stock({
+        const {  productname,category,quantity,unit, suppliername,unitcost, tpcost} =req.body; 
+        const total = parseInt(quantity)*parseFloat(unitcost);
+    const newProduct = new Stock({
        productname,
        category,
        quantity,
-       date,
        unit,
        suppliername,
        unitcost, 
-       tpcost 
+       tpcost,
+       total
     });
-    console.log(newStock);
-    await newStock.save();
+    await newProduct.save();
     res.redirect('/stock')
 } catch (error) {
  console.error(error);
