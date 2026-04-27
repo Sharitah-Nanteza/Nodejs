@@ -1,0 +1,50 @@
+const express = require("express");
+const router = express.Router();
+const Registration = require("../models/Registration");
+//Users register
+router.get("/registration", (req, res) => {
+  res.render("user_registration_form");
+});
+
+router.post("/registration", async (req, res) => {
+  try {
+    const { fullname, email, phonenumber, nin, userrole, password } = req.body;
+    // Check if user already exists
+    let existingUser = await Registration.findOne({
+      email: email.toLowerCase(),
+    });
+    if (existingUser) {
+      return res.render("user_registration_form", {
+        error: "Email is already registered",
+      });
+    }
+    // Create a new email
+    const newUser = new Registration({
+      fullname,
+      email: email.toLowerCase(),
+      phonenumber,
+      nin: nin.toUpperCase(),
+      userrole,
+      password,
+    });
+    console.log(newUser);
+    await newUser.save();
+    res.redirect("/signin");
+  } catch (error) {
+    console.error(error);
+    res.render("user_registration_form", { error: error.message });
+  }
+});
+
+//Users login
+router.get("/signin", (req, res) => {
+  res.render("login");
+});
+
+router.post("/signin", (req, res) => {
+  console.log(req.body);
+});
+
+module.exports = router;
+// Full path in routing
+// full path applies to browser user url , form action in the pug file and redirect in the routes
