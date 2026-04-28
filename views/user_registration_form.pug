@@ -27,9 +27,8 @@ head
       select(name='userrole' required='')
         option(value='' disabled='' selected='') Select user role
         option(value='admin') Admin
-        optio(value='salesmanager')
-          | Sales Manager
-          option(value='salesattendant') Sales attendant
+        option(value='salesmanager') Stock  Manager
+        option(value='salesattendant') Sales attendant
     .form-group
       label(for='password') Password
       input#password(type='password' name='password' placeholder='At least 6 characters' required='')
@@ -39,4 +38,4 @@ head
     button(type='submit') Create Account
   .footer
     | Already have an account? 
-    a(href='index.html') Login here
+    a(href='/signin') Login here

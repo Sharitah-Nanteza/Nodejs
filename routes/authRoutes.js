@@ -24,12 +24,18 @@ router.post("/registration", async (req, res) => {
       email: email.toLowerCase(),
       phonenumber,
       nin: nin.toUpperCase(),
-      userrole,
-      password,
+      userrole
+      // password,
     });
     console.log(newUser);
-    await newUser.save();
-    res.redirect("/signin");
+    await Registration.register(newUser,req.body.password, (err)=>{
+    if(error){
+      return res.redirect('/registration')
+    }
+
+    })
+        res.redirect("/signin");
+    // await newUser.save();
   } catch (error) {
     console.error(error);
     res.render("user_registration_form", { error: error.message });

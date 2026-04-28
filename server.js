@@ -3,9 +3,13 @@ const express = require('express');
 const expressSession = require('express-session')
 const path =require('path')
 const mongoose = require('mongoose');
+const passport = require('passport');
 
 require('dotenv').config();
 const connectDb = require('./config/db')
+
+// import user model
+const Registration = require('./models/Registration')
 //2.Instantiations
 const app = express();
 const port = 3000;
@@ -20,6 +24,8 @@ app.set('views',path.join(__dirname,'views'))
 
 
 app.use(express.urlencoded({ extended: false }));
+
+// Express session configurations
 app.use(expressSession({
   secret:'secret',
   resave: false,
@@ -31,6 +37,14 @@ app.use('/about', (req, res, next) => {
   console.log('A new request received at ' + Date.now());
   next();
 });
+
+app.use(passport.initialize());
+app.use(passport.session());
+
+// Passport configurations
+passport.use(Registration.createStrategy());
+passport.serializeUser(Registration.serializeUser());
+passport.deserializeUser(Registration.deserializeUser());
 
 //5.Routes
 app.use('/',require('./routes/authRoutes'))
