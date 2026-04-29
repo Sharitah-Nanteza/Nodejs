@@ -23,7 +23,8 @@ const registrationSchema = new mongoose.Schema({
  },
  userrole: {
   type: String,
-  required:true
+  required:true,
+  enum: ['admin','stockmanager','salesattendant']
  },
 //  password: {
 //   type: String,

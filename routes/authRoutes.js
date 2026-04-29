@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
-const Registration = require("../models/Registration");
+
+const passport = require("passport")
 //Users register
 router.get("/registration", (req, res) => {
   res.render("user_registration_form");
@@ -32,7 +33,6 @@ router.post("/registration", async (req, res) => {
     if(error){
       return res.redirect('/registration')
     }
-
     })
         res.redirect("/signin");
     // await newUser.save();
@@ -42,14 +42,41 @@ router.post("/registration", async (req, res) => {
   }
 });
 
+//Importing a model
+const Registration = require("../models/Registration");
 //Users login
-router.get("/signin", (req, res) => {
-  res.render("login");
+
+router.get('/signin',(req,res)=>{
+res.render('login');
+})
+
+router.post("/signin", passport.authenticate('local',{failureRedirect:'/signin'}), (req, res) => {
+if(req.user.userrole === 'admin') {
+  res.redirect('/admin-dashboard')
+} else if(req.user.userrole === 'salesattendant'){
+  res.redirect('/sales-dashboard')
+}else if(req.user.userrole === 'stockmanager'){
+  res.redirect('/manager-dashboard')
+}else{
+  res.redirect('/')
+}
 });
 
-router.post("/signin", (req, res) => {
-  console.log(req.body);
+//Log out route
+router.get('/', (req,res) => {
+  res.render('index');
 });
+
+router.get('/logout', (req, res, next) =>{
+  req.logout( (err)=>{
+    if(err) {
+      return next(err);
+    }
+    res.redirect('/')
+  })
+});
+
+
 
 module.exports = router;
 // Full path in routing
