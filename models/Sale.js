@@ -8,12 +8,14 @@ const saleSchema = new mongoose.Schema({
     type: Number
   },
 product: {
-    type: String
+    type: mongoose.Schema.Types.ObjectId,
+    ref:'Stock',
+    required:true
   },
   qty: {
     type: Number
   },
-  subtotal: {
+  unitcost: {
     type: Number
   },
   delivery: {
@@ -21,6 +23,14 @@ product: {
   },
   total: {
     type: Number
+  },
+  attendant: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref:'Registration'
+  },
+  date: {
+    type: Date,
+    default:Date.now
   }
 })
 

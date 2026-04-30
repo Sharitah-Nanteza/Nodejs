@@ -16,7 +16,7 @@ router.get('/add_stock',(req,res)=>{
 });
 router.post('/add_stock', async (req,res)=>{
     try {
-        const {  productname,category,quantity,unit, suppliername,unitcost, tpcost} =req.body; 
+        const {  productname,category,quantity,unit, suppliername,unitcost, tpcost,sellingprice} =req.body; 
         const total = parseInt(quantity)*parseFloat(unitcost);
     const newProduct = new Stock({
        productname,
@@ -26,6 +26,7 @@ router.post('/add_stock', async (req,res)=>{
        suppliername,
        unitcost, 
        tpcost,
+       sellingprice,
        total
     });
     await newProduct.save();

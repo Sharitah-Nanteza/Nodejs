@@ -28,6 +28,10 @@ quantity: {
   },
   total: {
     type: Number
+  },
+  sellingprice: {
+    type: Number,
+    required: true,
   }
 })
 

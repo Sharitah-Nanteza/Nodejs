@@ -17,30 +17,18 @@ head
     .form-group
       div(style='display: flex; justify-content: space-between; align-items: center;')
       .item-box
-        label Product
-        select(name='product' required='')
-          option(value='' disabled='' selected='') Select product
-          option(value='cem_II') Cement CEM IIN
-          option(value='cem_III') Cement CEM IIIN
-          option(value='iron_bars_10') Iron Bars 10mm
-          option(value='iron_bars_12') Iron Bars 12mm
-          option(value='iron_bars_16') Iron Bars 16mm
-          option(value='nails_1') Nails 1 inch (5kg)
-          option(value='nails_3') Nails 3 inch (5kg)
-          option(value='roofing_nails') Roofing Nails (5kg)
-          option(value='wheelbarrows') Wheelbarrow Standard
-          option(value='wire_mesh') Wire Mesh
-          option(value='barbed_wire_high_tensile') Barbed Wire High Tensile
-          option(value='barbed_wire_low_tensile') Barbed Wire Low Tensile
-          option(value='iron_sheets_28_red') Iron Sheets Gauge 28 (Red)
-          option(value='iron_sheets_28_green') Iron Sheets Gauge 28 (Green)
-          option(value='iron_sheets_30_blue') Iron Sheets Gauge 30 (Blue)
         div(style='margin-top:10px;')
           label(for='qty') Quantity
           input#qty(type='number' name='qty' value='1' min='1' required='')
     .form-group
-      label(for='subtotal') Sub Total
-      input#sub_total(type='text' name='subtotal' placeholder='0 UGX' required='')
+      label Product
+        select.form-select(name='productId')
+          option(value="" disabled selected) Select product  
+          each product in items 
+            option(value=product._id) #{product.productname} (stock:#{product.quantity} | price:#{product.sellingprice}UGX)
+    .form-group 
+      label(for='unitcost') Unit cost
+      input#sub_total(type='text' name='unitcost' placeholder='0 UGX' required='')
     .form-group
       label(for='delivery') Delivery Fee
       input#delivery(type='text' name='delivery' placeholder='0 UGX' required='')
