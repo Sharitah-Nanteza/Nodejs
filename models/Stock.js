@@ -20,7 +20,7 @@ quantity: {
   suppliername: {
     type: String
   },
-  unitcost: {
+  sellingprice: {
     type: Number
   },
   tpcost: {
@@ -29,9 +29,12 @@ quantity: {
   total: {
     type: Number
   },
-  sellingprice: {
+  buyingprice: {
     type: Number,
     required: true,
+  },
+  image: {
+    type: String
   }
 })
 

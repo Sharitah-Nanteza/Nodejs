@@ -7,11 +7,11 @@ head
   h2 NYONDO
   p Admin Panel
   a(href='#') Dashboard
-  a(href='stock.html') Stock
-  a(href='sales.html') Sales
-  a(href='customer_deposits.html') Deposits
-  a(href='supplier.html') Suppliers
-  a(href='credit.html') Credit
+  a(href='/stock') Stock
+  a(href='/sales-list') Sales
+  a(href='/deposits') Deposits
+  a(href='/supplier') Suppliers
+  a(href='/credit') Credit
   a.logout(href='/logout') Logout
 .main
   .top
@@ -19,31 +19,8 @@ head
     p System overview
   .cards
     .card
-      h3 Stock Value
-      h2 64.2M UGX
+      h3 Stock Expenditure
+      h2 #{stats.inventoryValue.toLocaleString()}UGX
     .card
-      h3 Sales Today
-      h2 2.1M UGX
-    .card
-      h3 Credit Payments
-      h2 1.2M UGX
-    .card
-      h3 Pending Credit
-      h2 3.4M UGX
-    .card
-      h3 Supplier Dues
-      h2 9.2M UGX
-    .card
-      h3 Total Customers
-      h2 18
-  .section
-    h3 Recent Activity
-    .item
-      span Stock added
-      span Today
-    .item
-      span Sale recorded
-      span Today
-    .item
-      span Credit cleared
-      span Today
+      h3 Total Sales Revenue
+      h2 #{stats.salesRevenue.toLocaleString()}UGX

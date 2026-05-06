@@ -2,36 +2,40 @@ const mongoose = require("mongoose");
 //
 const saleSchema = new mongoose.Schema({
   customername: {
-    type: String
+    type: String,
   },
-  contactnumber: {
-    type: Number
+  customercontact: {
+    type: String,
   },
-product: {
+  product: {
     type: mongoose.Schema.Types.ObjectId,
-    ref:'Stock',
-    required:true
+    ref: "Stock",
+    required: true,
   },
   qty: {
-    type: Number
+    type: Number,
   },
-  unitcost: {
-    type: Number
+  unit: {
+    type: String,
+    required: true,
   },
-  delivery: {
-    type: Number
+  buyingprice: {
+    type: Number,
+  },
+  sellingprice: {
+    type: Number,
   },
   total: {
-    type: Number
+    type: Number,
   },
   attendant: {
     type: mongoose.Schema.Types.ObjectId,
-    ref:'Registration'
+    ref: "Registration",
   },
   date: {
     type: Date,
-    default:Date.now
-  }
-})
+    default: Date.now,
+  },
+});
 
-module.exports = mongoose.model('Sale',saleSchema);
+module.exports = mongoose.model("Sale", saleSchema);

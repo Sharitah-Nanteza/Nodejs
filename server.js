@@ -4,6 +4,7 @@ const expressSession = require('express-session')
 const path =require('path')
 const mongoose = require('mongoose');
 const passport = require('passport');
+const MongoStore = require('connect-mongo').default;
 
 require('dotenv').config();
 const connectDb = require('./config/db')
@@ -21,23 +22,28 @@ app.set('view engine','pug');
 app.set('views',path.join(__dirname,'views'))
 
 //4.Middleware
-
-
 app.use(express.urlencoded({ extended: false }));
 
-// Express session configurations
-app.use(expressSession({
-  secret:'secret',
-  resave: false,
-  saveUninitialized: false
-}))
 app.use(express.static(path.join(__dirname,'public')));
+app.use('/public/uploads',express.static(__dirname + '/public/uploads'))
 //Simple request time logger for a specific route
 app.use('/about', (req, res, next) => {
   console.log('A new request received at ' + Date.now());
   next();
 });
-
+// Express session configurations
+app.use(expressSession({
+  secret:'secret',
+  resave: false,
+  saveUninitialized: false,
+  store:MongoStore.create({
+    mongoUrl:process.env.DATABASE,
+    collectionName:'sessionStorage'
+  }),
+  cookie:{
+    maxAge:1000*60*60*2 //2 hours life for a login session
+  }
+}))
 app.use(passport.initialize());
 app.use(passport.session());
 
@@ -56,7 +62,9 @@ app.use('/',require('./routes/authRoutes'))
 app.use('/',require('./routes/stockRoutes '))
 app.use('/',require('./routes/salesRoutes'))
 app.use('/',require('./routes/dashboardRoutes'))
-
+app.use('/',require('./routes/depositsRoutes'))
+app.use('/',require('./routes/creditRoutes'))
+app.use('/',require('./routes/supplierRoutes'))
 
 
 

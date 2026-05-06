@@ -1,0 +1,26 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1')
+  title New stock form
+  link(rel='stylesheet' href='/css/stock_reg_form.css')
+.form-container
+  h2 Stock edit form
+  form(action=`/stock/edit/${stock._id}` method='post')
+    .row
+      .field
+        label(for='buyingprice') Buying price(Unit Cost)
+        input#sellingprice(type='number' name='buyingprice' value=stock.buyingprice )  
+      .field
+        label(for='sellingprice') Selling price(Unit Cost) (UGX)
+        input#sellingprice(type='number' name='sellingprice' value=stock.sellingprice)
+    .row
+      .field
+        label(for='quantity') Quantity
+        input#qty(type='number' name='quantity' min='1' value=stock.quantity)
+      .field
+        label(for='suppliername') Supplier Name
+        input#customername(type='text' name="suppliername" value=stock.suppliername placeholder='e.g Paul Mukasa')
+
+    button.btn-save(type='submit') Confirm &amp; edit  stock
+

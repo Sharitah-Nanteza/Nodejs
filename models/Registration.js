@@ -26,10 +26,7 @@ const registrationSchema = new mongoose.Schema({
   required:true,
   enum: ['admin','stockmanager','salesattendant']
  },
-//  password: {
-//   type: String,
-//   required:true
-// }
+
 })
 registrationSchema.plugin(passportLocalMongoose,{
   usernameField: 'email'

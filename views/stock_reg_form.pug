@@ -6,11 +6,30 @@ head
   link(rel='stylesheet' href='/css/stock_reg_form.css')
 .form-container
   h2 Stock registration form
-  form(action='/add_stock' method='post')
+  form(action='/add_stock' method='post' enctype="multipart/form-data")
     .row
       .field
         label(for='productname') Product Name
-        input#name(type='text' name='productname' placeholder='e.g., Cement CEM IIN' required='')
+        //- input#name(type='text' name='productname' placeholder='e.g., Cement CEM IIN' required='')
+        select(name='productname' required='')
+          option(value='' disabled='' selected='') Select product
+          option(value='Cement CEM IIN') Cement CEM IIN
+          option(value='Cement CEM IIIN') Cement CEM IIIN
+          option(value='Iron Bars 10mm') Iron Bars 10mm
+          option(value='Iron Bars 12mm') Iron Bars 12mm
+          option(value='Iron Bars 16mm') Iron Bars 16mm
+          option(value='Nails 1 inch (5kg)') Nails 1 inch (5kg)
+          option(value='Nails 3 inch (5kg)') Nails 3 inch (5kg)
+          option(value='Nails 4 inch (5kg)') Nails 4 inch (5kg)
+          option(value='Nails 5 inch (5kg)') Nails 5 inch (5kg)
+          option(value='Roofing Nails (5kg)') Roofing Nails (5kg)
+          option(value='Wheelbarrows') Wheelbarrows
+          option(value='Wire Mesh') Wire Mesh
+          option(value='Barbed Wire High Tensile') Barbed Wire High Tensile
+          option(value='Barbed Wire Low Tensile') Barbed Wire Low Tensile
+          option(value='Iron Sheets Gauge 28 (Red)') Iron Sheets Gauge 28 (Red)
+          option(value='Iron Sheets Gauge 28 (Green)') Iron Sheets Gauge 28 (Green)
+          option(value='Iron Sheets Gauge 30 (Blue)') Iron Sheets Gauge 30 (Blue)
       .field
         label Category
         select(name='category' required='')
@@ -22,13 +41,6 @@ head
           option(value='wire_mesh') Wire mesh
           option(value='baebed_wire') Barbed wire
           option(value='iron_sheets') Iron Sheets
-    .row
-      .field
-        label(for='qty') Quantity
-        input#qty(type='number' name='quantity' value='100' required='')
-        .field
-        label(for='sellingprice') Selling price
-        input#sellingprice(type='number' name='sellingprice' required='')
     .field.full-width
       label Unit
       select(name='unit' required='')
@@ -41,10 +53,19 @@ head
     .field.full-width
       label(for='suppliername') Supplier Name
       input#supplier_name(type='text' name='suppliername' placeholder='e.g., Hima Cement' required='')
+      .field
+        label(for='qty') Quantity
+        input#qty(type='number' name='quantity' value='100' required='')
+      .field
+        label(for='buyingprice') Buying price(Unit Cost)
+        input#sellingprice(type='number' name='buyingprice' required)
     .row
       .field
-        label(for='unitcost') Unit Cost (UGX)
-        input#cost(type='number' value='32000' name="unitcost" required='')
+        label(for='sellingprice') Selling price (Unit Cost) (UGX)
+        input#cost(type='number' value='32000' name="sellingprice" required='')
+      .field
+        label(for='image') Item image
+        input#cost(type='file' name="image")
       .field
         label(for='tpcost') Transportation Cost (UGX)
         input#tp_cost(type='number' value='150000' name='tpcost' required='')

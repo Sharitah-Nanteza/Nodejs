@@ -2,43 +2,44 @@ doctype html
 head
   meta(charset='UTF-8')
   meta(name='viewport' content='width=device-width, initial-scale=1')
-  title Sales form
-  link(rel='stylesheet' href='/css/new_sale_form.css')
+  title New sale form
+  link(rel='stylesheet' href='/css/stock_reg_form.css')
 .form-container
-  h2 Record New Sale
+  h2 New sale registration form
   form(action='/addsale' method='post')
-    .form-group
-      label(for='customername') Customer Name
-      input#name(type='text' name='customername' placeholder='e.g. John Doe' required='')
-    .form-group
-      label(for='contactnumber') Contact Number
-      input#Contact(type='text' name='contactnumber' placeholder='+256...' required='')
-    hr
-    .form-group
-      div(style='display: flex; justify-content: space-between; align-items: center;')
-      .item-box
-        div(style='margin-top:10px;')
-          label(for='qty') Quantity
-          input#qty(type='number' name='qty' value='1' min='1' required='')
-    .form-group
-      label Product
-        select.form-select(name='productId')
-          option(value="" disabled selected) Select product  
+    .row
+      .field
+        label Product
+        select(name='productId' required)
+          option(value='' disabled selected) Select product
           each product in items 
             option(value=product._id) #{product.productname} (stock:#{product.quantity} | price:#{product.sellingprice}UGX)
-    .form-group 
-      label(for='unitcost') Unit cost
-      input#sub_total(type='text' name='unitcost' placeholder='0 UGX' required='')
-    .form-group
-      label(for='delivery') Delivery Fee
-      input#delivery(type='text' name='delivery' placeholder='0 UGX' required='')
-    .form-group
-      label(for='total') Total
-      input#total(type='text' name='total' placeholder='0 UGX' required='')
-    p.info-text
-      | * Free delivery within 10km for orders &ge;500k UGX. 30k fee for distances &gt;10km.
-      br
-      br
-      strong Note:
-      |  Sale will be recorded and stock quantities will be updated automatically.
-    button.btn-save(type='submit') Confirm &amp; Record stock
+    .field.full-width
+      label Unit
+      select(name='unit' required)
+        option(value='' disabled selected) Select unit
+        option(value='bag') Bag
+        option(value='piece') Piece
+        option(value='kg') Kg 
+        option(value='pack') Pack
+        option(value='roll') Roll
+        option(value='sheet') Sheet
+    .field.full-width
+      .field
+        label(for='qty') Quantity
+        input#qty(type='number' name='qty' min='1' value='100' required)
+      //- .field
+      //-   label(for='buyingprice') Buying price(Unit Cost) (UGX)
+      //-   input#buyingprice(type='number' name='buyingprice' required)
+      .field
+        label(for='sellingprice') Selling price(Unit Cost) (UGX)
+        input#sellingprice(type='number' name='sellingprice' required)
+    .row
+      .field
+        label(for='customername') Customer Name
+        input#customername(type='text' name="customername" required placeholder='e.g Paul Mukasa')
+      .field
+        label(for='customercontact') Customer contact
+        input#customercontact(type='number' name='customercontact' placeholder='07xxxx' required)
+    button.btn-save(type='submit') Confirm &amp; Record sale
+
